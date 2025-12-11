@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow p-4" style="max-width: 400px; width: 100%; border-radius: 15px;">
+    <h3 class="text-center mb-4 text-success">ลงทะเบียน</h3>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <input class="form-control" placeholder="Name" formControlName="name" />
+      </div>
+
+      <div class="mb-3">
+        <input class="form-control" placeholder="Email" type="email" formControlName="email" />
+      </div>
+
+      <div class="mb-3">
+        <input class="form-control" type="password" placeholder="Password" formControlName="password" />
+      </div>
+
+      <div class="mb-3">
+        <input class="form-control" type="password" placeholder="Confirm Password" formControlName="passwordConfirm" />
+      </div>
+
+      <button class="btn btn-success w-100" type="submit">
+        Register
+      </button>
+    </form>
+
+    <div class="mt-3 text-center small">
+      มีบัญชีแล้ว? <a routerLink="/login" class="text-decoration-none">Login</a>
+    </div>
+  </div>
+</div>
+

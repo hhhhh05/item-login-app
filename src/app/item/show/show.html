@@ -1,0 +1,25 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex justify-content-center mt-5">
+  <div class="card shadow-lg border-0" style="width: 480px; border-radius: 12px;">
+
+    <h3 class="card-header p-3 text-center bg-primary text-white" style="border-radius: 12px 12px 0 0;">
+      รายละเอียด
+    </h3>
+
+    <div class="card-body">
+
+      <div class="text-end mb-3">
+        <a [routerLink]="['/items']" class="btn btn-success btn-sm">Back</a>
+      </div>
+
+      <div class="p-2">
+        <p><strong>Name :</strong> {{ name }}</p>
+        <p><strong>Stock :</strong> {{ stock }}</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+

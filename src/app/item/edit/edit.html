@@ -1,0 +1,47 @@
+<app-navbar></app-navbar>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow p-4" style="width: 400px;">
+    <h3 class="card-header text-center">แก้ไขวัสดุ</h3>
+
+    <div class="card-body">
+      <div class="mb-3 text-center">
+        <a [routerLink]="['/items']" class="btn btn-success btn-sm">ย้อนกลับ</a>
+      </div>
+
+      <form (ngSubmit)="submit()" #itemform="ngForm">
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label">ชื่อวัสดุ</label>
+          <input
+            [(ngModel)]="name"
+            type="text"
+            id="title"
+            class="form-control"
+            name="title"
+            placeholder="กรอกชื่อสินค้า"
+            required
+          />
+        </div>
+
+        <!-- Body -->
+        <div class="mb-3">
+          <label for="body" class="form-label">จำนวน</label>
+          <input
+            [(ngModel)]="stock"
+            id="body"
+            class="form-control"
+            name="body"
+            placeholder="กรอกจำนวน"
+            required
+          />
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+

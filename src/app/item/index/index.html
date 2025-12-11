@@ -1,0 +1,66 @@
+<app-navbar></app-navbar>
+
+<div class="d-flex justify-content-center mt-5">
+  <div class="card shadow-sm border-0 rounded-3 w-75">
+
+    <h3 class="card-header bg-primary text-white py-3 px-4 rounded-top">
+      <i class="bi bi-box-seam me-2"></i> จัดการวัสดุ
+    </h3>
+
+    <div class="card-body">
+
+      <!-- ปุ่มเพิ่ม -->
+      <div class="d-flex justify-content-end mb-3">
+        <a [routerLink]="['/items/create']" class="btn btn-success btn-sm px-3">
+          <i class="bi bi-plus-circle me-1"></i> เพิ่มวัสดุ
+        </a>
+      </div>
+
+      <!-- ตาราง -->
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+
+          <thead class="table-dark text-center">
+            <tr>
+              <th style="width: 60px;">ลำดับ</th>
+              <th>ชื่อวัสดุ</th>
+              <th style="width: 100px;">คงเหลือ</th>
+              <th style="width: 180px;">จัดการ</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of Items; track item.id) {
+              <tr>
+                <td class="text-center fw-bold">{{ item.id }}</td>
+                <td>{{ item.name }}</td>
+                <td class="text-center">{{ item.stock }}</td>
+
+                <td class="text-center">
+                  <a [routerLink]="['/items', item.id, 'edit']"
+                     class="btn btn-warning btn-sm me-1">
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+
+                  <a [routerLink]="['/items', item.id]"
+                     class="btn btn-info btn-sm text-white me-1">
+                    <i class="bi bi-eye"></i>
+                  </a>
+
+                  <button (click)="deleteItem(item.id)"
+                          class="btn btn-danger btn-sm">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
